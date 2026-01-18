@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <title>Fluffy Crumbs - Menu</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Search bar style */
+    .search-container {
+      text-align: center;
+      margin: 20px auto;
+    }
+    .search-container input {
+      width: 50%;
+      padding: 10px;
+      font-size: 1em;
+      border: 2px solid #8B263E;
+      border-radius: 8px;
+      outline: none;
+    }
+    .search-container input:focus {
+      border-color: #786825;
+      box-shadow: 0 0 8px rgba(120,104,37,0.5);
+    }
+    .search-container button {
+      padding: 10px 18px;
+      margin-left: 10px;
+      background-color: #8B263E;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .search-container button:hover {
+      background-color: #786825;
+    }
+
+    /* Button kategori */
+    .menu-buttons {
+      text-align: center;
+      margin: 20px auto;
+    }
+    .menu-buttons a {
+      display: inline-block;
+      background-color: #8B263E;
+      color: #fff;
+      margin: 8px;
+      padding: 12px 20px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1em;
+      border-radius: 8px;
+      transition: background-color 0.3s ease;
+    }
+    .menu-buttons a:hover {
+      background-color: #786825;
+    }
+
+    /* Section menu */
+    .menu-section {
+      background-color: rgba(120,104,37,0.7);
+      border-radius: 12px;
+      padding: 30px 20px;
+      margin: 40px auto;
+      max-width: 1000px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+      text-align: center;
+    }
+    .menu-section h2 {
+      font-family: 'Nunito', sans-serif;
+      font-size: 2em;
+      color: #E0AEBA;
+      text-shadow: 2px 2px #292800;
+      margin-bottom: 20px;
+    }
+
+    /* Grid menu item - 3 sebaris */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      justify-items: center;
+    }
+    .menu-item {
+      width: 280px;
+      background-color: rgba(139,38,62,0.8);
+      border-radius: 10px;
+      padding: 12px;
+      color: #fff;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+      font-size: 1em;
+    }
+    .menu-item:hover {
+      transform: scale(1.05);
+    }
+    .menu-item img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+    .menu-item h3 {
+      font-size: 1.1em;
+      margin-bottom: 4px;
+      color: #ffb6c1;
+    }
+    .menu-item p {
+      font-size: 0.95em;
+      margin: 0;
+      color: #a8d08d;
+      font-weight: bold;
+    }
+    .menu-item button {
+      margin-top: 8px;
+      background-color: #8B263E;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .menu-item button:hover {
+      background-color: #786825;
+    }
+
+    /* Cart section */
+    .cart-section {
+      background-color: rgba(120,104,37,0.7);
+      border-radius: 12px;
+      padding: 30px 20px;
+      margin: 40px auto;
+      max-width: 800px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+      text-align: center;
+    }
+    .cart-section h2 {
+      font-family: 'Nunito', sans-serif;
+      font-size: 2em;
+      color: #E0AEBA;
+      text-shadow: 2px 2px #292800;
+      margin-bottom: 20px;
+    }
+    .cart-list {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 20px;
+    }
+    .cart-list li {
+      background-color: rgba(139,38,62,0.8);
+      margin: 10px auto;
+      padding: 12px;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 1.1em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .cart-list button {
+      background-color: #8B263E;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .cart-list button:hover {
+      background-color: #786825;
+    }
+    .checkout-btn {
+      background-color: #8B263E;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 20px;
+      font-size: 1.1em;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .checkout-btn:hover {
+      background-color: #786825;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h2 class="header-tagline">Freshly baked. Softly loved.</h2>
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="menu.html">Menu</a>
+    <a href="contact.html">Contact</a>
+    <a href="review.html">Review</a>
+  </nav>
+
+  <!-- Search bar -->
+  <div class="search-container">
+    <input type="text" id="searchBar" placeholder="Find menu...">
+    <button id="searchBtn">Search</button>
+    <button id="resetBtn">Show All</button>
+  </div>
+
+  <!-- Menu Buttons -->
+  <div class="menu-buttons">
+    <a href="#croissant">Croissant</a>
+    <a href="#cake">Cake</a>
+    <a href="#cookie">Cookie</a>
+    <a href="#coffee">Coffee</a>
+    <a href="#noncoffee">Non-Coffee</a>
+  </div>
+
+  <!-- Croissant -->
+  <section id="croissant" class="menu-section">
+    <h2>Croissant</h2>
+    <div class="menu-grid">
+      <div class="menu-item"><img src="image/croissant1.jpg"><h3>Original Butter</h3><p>RM8.00</p><button onclick="addToCart('Original Butter',8)">Add to Cart</button></div>
+      <div class="menu-item"><img src="image/croissant2.jpg"><h3>Nuttela</h3><p>RM12.00</p><button onclick="addToCart('Nuttela',12)">Add to Cart</button></div>
+      <div class="menu-item"><img src="image/croissant3.jpg"><h3>Pistachio</h3><p>RM12.00</p><button onclick="addToCart('Pistachio',12)">Add to Cart</button></div>
+      <div class="menu-item"><img src="image/croissant4.jpg"><h3>Berries & Cream</h3><p>RM14.00</p><button onclick="addToCart('Berries & Cream',14)">Add to Cart</button></div>
+      <div class="menu-item"><img src="image/croissant5.jpg"><h3>Cheesy Chicken</h3><p>RM14.00</p><button onclick="addToCart('Cheesy Chicken',14)">Add to Cart</button></div>
+      <div class="menu-item"><img src="image/croissant6.jpg"><h3>Matcha Berry</h3><p>RM14.00</p><button onclick="addToCart('Matcha Berry',14)">Add to Cart</button></div>
+    </div>
+  </section>
+
+  <!-- Cake -->
+  <section id="cake" class="menu-section">
+    <h2>Cake</h2>
+    <div class="menu-grid">
+      <div class="menu-item"><img src="image/cake1.jpg"><h3>Chocolate Cake</h3><p>RM8.00</p><button onclick="addToCart('Chocolate Cake',8)">Add to Cart</button></div>
+      <div class="menu-item"><img src="image/cake2.jpg"><h3>Strawberry Cheesecake</h3><p>RM10.00</p><button onclick="addToCart('Strawberry Cheesecake',10)">Add to Cart</button></div>
+      <div class="menu-item"><img src="image/cake3.jpg"><h3>Biscoff Cake</h3><p>RM11.00</p><button onclick="addToCart('Biscoff Cake',11)">Add to Cart</button></div>
+      <div class="menu-item"><img src="image/cake4.jpg"><h3>Rainbow Cake</h3><p>RM13.00</p><button onclick="addToCart('Rainbow Cake',13)">Add to Cart</button></div>
+      <div class="menu-item"><img src="image/cake5.jpg"><h3>Red Velvet Cheesecake</h3><p>RM15.00</p><button onclick="addToCart('Red Velvet Cheesecake',15)">Add to Cart</button></div>
+      <div class="menu-item"><img src="image/cake6.jpg"><h3>Chocolate Caramel Cheesecake</h3><p>RM15.00</p><button onclick="addToCart('Chocolate Caramel Cheesecake',15)">Add to Cart</button></div>
+    </div>
+  </section>
+
+  <!-- Cookie -->
+  <section id="cookie" class="menu-section">
+    <h2>Cookie</h2>
+    <div class="menu-grid">
+      <div class="menu-item"><img src="image/cookie1.jpg"><h3>Triple Chocolate Cookie</h3><p>RM8.00</p><button onclick="addToCart('Triple Chocolate Cookie',8)">Add to Cart</button></div>
+      <div class="menu-item"><img src="image/cookie2.jpg"><h3>Oreo Red Velvet Cookie</h3><p>RM10.00</p><button onclick="addToCart('Oreo Red Velvet Cookie',10)">Add to Cart</button></div>
+      <div class="menu-item"><img src="image/cookie3.jpg"><h3>Biscoff Cookie</h3><p>RM10.00</p><button onclick="addToCart('Biscoff Cookie',10)">Add to Cart</button></div>
+      <div class="menu-item"><img src="image/cookie4.jpg"><h3>Matcha White Chocolate Cookie</h3><p>RM8.00</p><button onclick="addToCart('Matcha White Chocolate Cookie',8)">Add to Cart</button></div>
+      <div class="menu-item"><img src="image/cookie5.jpg"><h3>Smores Chocolate Cookie</h3><p>RM10.00</p><button onclick="addToCart('Smores Chocolate Cookie',10)">Add to Cart</button></div>
+      <div class="menu-item"><img src="image/cookie6.jpg"><h3>Orea Chocolate Cookie</h3><p>RM10.00</p><button onclick="addToCart('Oreo Chocolate Cookie',10)">Add to Cart</button></div>
+    </div>
+  </section>
+
+  <!-- Coffee -->
+  <section id="coffee" class="menu-section">
+    <h2>Coffee</h2>
+    <div class="menu-grid">
+      <div class="menu-item"><img src="image/coffee1.jpg"><h3>Espresso</h3><p>RM9.00</p><button onclick="addToCart('Espresso',9)">Add to Cart</button></div>
+      <div class="menu-item"><img src="image/coffee2.jpg"><h3>Cappucino</h3><p>RM10.50</p><button onclick="addToCart('Cappuccino',10.5)">Add to Cart</button></div>
+      <div class="menu-item"><img src="image/coffee3.jpg"><h3>White Coffee</h3><p>RM10.50</p><button onclick="addToCart('White Coffee',10.5)">Add to Cart</button></div>
+      <div class="menu-item"><img src="image/coffee4.jpg"><h3>Iced Americano</h3><p>RM11.00</p><button onclick="addToCart('Iced Americano',11)">Add to Cart</button></div>
+      <div class="menu-item"><img src="image/coffee5.jpg"><h3>Caramel Macchiato</h3><p>RM10.50</p><button onclick="addToCart('Caramel Macchiato',10.5)">Add to Cart</button></div>
+      <div class="menu-item"><img src="image/coffee6.jpg"><h3>Iced Spanish Latte</h3><p>RM13.00</p><button onclick="addToCart('Iced Spanish latte',13)">Add to Cart</button></div>
+      <div class="menu-item"><img src="image/coffee7.jpg"><h3>Iced Mocha</h3><p>RM13.00</p><button onclick="addToCart('Iced Mocha',13)">Add to Cart</button></div>
+      <div class="menu-item"><img src="image/coffee8.jpg"><h3>Frappucino</h3><p>RM14.00</p><button onclick="addToCart('Frappucino',14)">Add to Cart</button></div>
+      <div class="menu-item"><img src="image/coffee9.jpg"><h3>Iced Coffee</h3><p>RM12.00</p><button onclick="addToCart('Iced Coffee',12)">Add to Cart</button></div>
+    </div>
+  </section>
+
+  <!-- Non-Coffee -->
+  <section id="noncoffee" class="menu-section">
+    <h2>Non-Coffee</h2>
+    <div class="menu-grid">
+      <div class="menu-item"><img src="image/noncoffee1.jpeg"><h3>Oreo Smoothie Milkshake</h3><p>RM14.00</p><button onclick="addToCart('Oreo Smoothie Milkshake',14)">Add to Cart</button></div>
+      <div class="menu-item"><img src="image/noncoffee2.jpg"><h3>Hot Chocolate</h3><p>RM10.50</p><button onclick="addToCart('Hot Chocolate',10.5)">Add to Cart</button></div>
+      <div class="menu-item"><img src="image/noncoffee3.jpg"><h3>Strawberry Smoothie Milkshake</h3><p>RM14.00</p><button onclick="addToCart('Strawberry Smoothie Milkshake',14)">Add to Cart</button></div>
+      <div class="menu-item"><img src="image/noncoffee4.jpg"><h3>Iced Strawberry Mojito</h3><p>RM13.00</p><button onclick="addToCart('Iced Strawberry Mojito',13)">Add to Cart</button></div>
+      <div class="menu-item"><img src="image/noncoffee5.jpg"><h3>Ice Lemon Tea</h3><p>RM12.00</p><button onclick="addToCart('Iced Lemon Tea',12)">Add to Cart</button></div>
+      <div class="menu-item"><img src="image/noncoffee6.jpg"><h3>Iced Blueberry Mojito</h3><p>RM13.00</p><button onclick="addToCart('Iced Bluberry Mojito',13)">Add to Cart</button></div>
+      <div class="menu-item"><img src="image/noncoffee7.jpg"><h3>Iced Lemon Mint Pudina</h3><p>RM13.00</p><button onclick="addToCart('Iced Lemon Mint Pudina',13)">Add to Cart</button></div>
+      <div class="menu-item"><img src="image/noncoffee8.jpg"><h3>Iced Matcha Latte</h3><p>RM12.00</p><button onclick="addToCart('Iced Matcha Latte',12)">Add to Cart</button></div>
+      <div class="menu-item"><img src="image/noncoffee9.jpg"><h3>Iced Peach Tea</h3><p>RM13.00</p><button onclick="addToCart('Iced Peach Tea',13)">Add to Cart</button></div>
+    </div>
+  </section>
+
+    <!-- Cart Section -->
+  <section class="cart-section">
+    <h2>Your Cart</h2>
+    <ul class="cart-list" id="cartList"></ul>
+    <p id="totalPrice">Total: RM0.00</p>
+    <button class="checkout-btn" onclick="checkout()">Checkout</button>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Fluffy Crumbs</p>
+  </footer>
+
+  <!-- JavaScript untuk Search + Reset + Cart -->
+  <script>
+    // Search
+    const searchBar = document.getElementById('searchBar');
+    const searchBtn = document.getElementById('searchBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const items = document.querySelectorAll('.menu-item');
+
+    function searchMenu() {
+      const query = searchBar.value.toLowerCase();
+      items.forEach(item => {
+        const text = item.textContent.toLowerCase();
+        if (text.includes(query)) {
+          item.style.display = "";
+        } else {
+          item.style.display = "none";
+        }
+      });
+    }
+
+    function resetMenu() {
+      searchBar.value = "";
+      items.forEach(item => {
+        item.style.display = "";
+      });
+    }
+
+    searchBtn.addEventListener('click', searchMenu);
+    searchBar.addEventListener('keyup', function(e) {
+      if (e.key === "Enter") {
+        searchMenu();
+      }
+    });
+    resetBtn.addEventListener('click', resetMenu);
+
+    // Cart
+    let cart = [];
+    let total = 0;
+
+    function addToCart(name, price) {
+      cart.push({name, price});
+      total += price;
+      renderCart();
+    }
+
+    function deleteItem(index) {
+      total -= cart[index].price;
+      cart.splice(index, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      const cartList = document.getElementById('cartList');
+      cartList.innerHTML = "";
+      cart.forEach((item, index) => {
+        const li = document.createElement('li');
+        li.innerHTML = `${item.name} - RM${item.price.toFixed(2)} 
+          <button onclick="deleteItem(${index})">Delete</button>`;
+        cartList.appendChild(li);
+      });
+      document.getElementById('totalPrice').innerText = `Total: RM${total.toFixed(2)}`;
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        alert("Cart is empty!");
+      } else {
+        alert(`Thank you ! Total of your order are RM${total.toFixed(2)}. Please pay at counter...`);
+        cart = [];
+        total = 0;
+        renderCart();
+      }
+    }
+  </script>
+</body>
+</html>
